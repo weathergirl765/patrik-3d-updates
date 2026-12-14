@@ -1,0 +1,7 @@
+
+{
+  "version": "25",
+  "game": "Patrik 3D",
+  "entry": "index.html",
+  "engine": "three@0.160.0"
+}
