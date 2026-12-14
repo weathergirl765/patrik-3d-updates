@@ -1,0 +1,56 @@
+
+name: Update game checksums
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-manifest:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Calculate SHA256
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          import json
+          from pathlib import Path
+
+          manifest = Path("version.json")
+          data = json.loads(manifest.read_text())
+
+          files = ["index.html", "three.module.js"]
+
+          data["files"] = {}
+
+          for name in files:
+              path = Path(name)
+              if not path.is_file():
+                  raise FileNotFoundError(name)
+
+              data["files"][name] = hashlib.sha256(
+                  path.read_bytes()
+              ).hexdigest()
+
+          manifest.write_text(
+              json.dumps(data, ensure_ascii=False, indent=2) + "\n"
+          )
+          PY
+
+      - name: Save checksums
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add version.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Update game checksums"
+            git push
+          fi
