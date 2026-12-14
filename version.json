@@ -1,5 +1,5 @@
 {
-  "version": "26",
+  "version": "27",
   "game": "Patrik 3D",
   "entry": "index.html",
   "engine": "three@0.160.0",
