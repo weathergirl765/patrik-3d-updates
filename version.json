@@ -1,7 +1,10 @@
-
 {
   "version": "25",
   "game": "Patrik 3D",
   "entry": "index.html",
-  "engine": "three@0.160.0"
+  "engine": "three@0.160.0",
+  "files": {
+    "index.html": "3b85119a28d5004af6640e6ab98d10d0c49d69efae85f70b9fc1c6a08ead6258",
+    "three.module.js": "76dea8151bc9352aef3528b4262e249b2604f62543828328db978d060d61a495"
+  }
 }
