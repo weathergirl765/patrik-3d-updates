@@ -144,8 +144,8 @@ ren.setPixelRatio(Math.min(devicePixelRatio,1.5));
 ren.shadowMap.enabled=true;
 ren.shadowMap.type=THREE.BasicShadowMap;
 document.getElementById('c').appendChild(ren.domElement);
-
-scene.add(new THREE.HemisphereLight(0xe0f2fe,0x386641,.95));
+const hemi=new THREE.HemisphereLight(0xe0f2fe,0x386641,.95);
+scene.add(hemi);
 const sun=new THREE.DirectionalLight(0xfff3b0,1.45);
 sun.position.set(12,18,10);sun.castShadow=true;
 sun.shadow.mapSize.set(512,512);
