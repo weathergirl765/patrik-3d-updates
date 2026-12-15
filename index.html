@@ -152,6 +152,27 @@ sun.shadow.mapSize.set(512,512);
 sun.shadow.camera.near=2;sun.shadow.camera.far=42;
 Object.assign(sun.shadow.camera,{left:-18,right:18,top:18,bottom:-18});
 scene.add(sun);
+  // === V27: DAY AND NIGHT ===
+const DAY_DURATION = 150;
+const NIGHT_DURATION = 150;
+const FULL_CYCLE = DAY_DURATION + NIGHT_DURATION;
+
+let dayNightTimer = 0;
+
+const daySkyColor = new THREE.Color(0x8ecae6);
+const nightSkyColor = new THREE.Color(0x101a38);
+
+const dayFogColor = new THREE.Color(0x8ecae6);
+const nightFogColor = new THREE.Color(0x101a38);
+
+const daySunColor = new THREE.Color(0xfff3b0);
+const nightSunColor = new THREE.Color(0x7185bd);
+
+const dayHemiColor = new THREE.Color(0xe0f2fe);
+const nightHemiColor = new THREE.Color(0x526080);
+
+const dayGroundColor = new THREE.Color(0x386641);
+const nightGroundColor = new THREE.Color(0x182b35);
 
 const gc=document.createElement('canvas');gc.width=gc.height=256;
 const gx=gc.getContext('2d');gx.fillStyle='#55a630';gx.fillRect(0,0,256,256);
